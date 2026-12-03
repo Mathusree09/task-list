@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Task List</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="app-card" aria-labelledby="app-title">
+      <header class="app-header">
+        <div class="header-copy">
+          <p class="eyebrow">Daily Planner</p>
+          <h1 id="app-title">My task list</h1>
+          <p class="subtitle">Organize tasks, track progress, and keep everything saved locally.</p>
+        </div>
+        <div class="stats" aria-label="Task summary">
+          <div class="stat-pill">
+            <span class="stat-value" id="total-count">0</span>
+            <span class="stat-label">Total</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value" id="active-count">0</span>
+            <span class="stat-label">Active</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value" id="completed-count">0</span>
+            <span class="stat-label">Done</span>
+          </div>
+        </div>
+      </header>
+
+      <form id="form" class="task-form" novalidate>
+        <div class="input-group">
+          <label for="text" class="visually-hidden">Task</label>
+          <input
+            id="text"
+            name="task"
+            type="text"
+            maxlength="200"
+            autocomplete="off"
+            placeholder="What needs to be done?"
+          >
+        </div>
+
+        <div class="form-controls">
+          <label for="category" class="visually-hidden">Category</label>
+          <select id="category" name="category" aria-label="Category">
+            <option value="General">General</option>
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Study">Study</option>
+          </select>
+          <button id="add-btn" type="submit" class="btn btn-primary">Add</button>
+        </div>
+      </form>
+
+      <div class="meta-bar">
+        <span id="char-count" class="char-count" aria-live="off">0 / 200</span>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </div>
+
+      <section class="toolbar" aria-label="Task filters and actions">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
+          <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+        </div>
+        <button type="button" id="clear-completed" class="btn btn-ghost" disabled>Clear completed</button>
+      </section>
+
+      <ul id="list" class="task-list" aria-label="Tasks"></ul>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p class="empty-title" id="empty-title">No tasks yet</p>
+        <p class="empty-copy" id="empty-copy">Add a task above to get started. Your list stays saved in this browser.</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
